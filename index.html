@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: 0;
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+            display: flex;
+        }
+
+        .logo img {
+            margin-right: 10px;
+            height: 50px;
+            max-width: 64px;
+            margin-top: 10px;
+            margin-left: 10px;
+        }
+
+        .logo h2 {
+            margin: 0;
+            font-weight: bold;
+            text-align: left;
+            align-items: center;
+            color: #ffffff;
+            margin-top: 10px;
+            font-size: 3dvh;
+        }
+
+        .main h1.main-title {
+
+            color: rgb(255, 0, 0);
+            padding: 20px;
+            margin: 0;
+        }
+
+        .main h1.main-subtitle {
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+            margin: 0px 14px;
+            font-size: 34px;
+            font-weight: 8px;
+        }
+
+        .bgimg {
+            position:absolute;
+            width: 100%;
+            height: 100%;
+            color: white;
+        }
+        @media screen and (max-width: 600px) {
+            body {
+                margin: 20px;
+            }
+
+            .box {
+                max-width: 100%;
+            }
+            .container {
+                margin-top: 20px;
+            }
+            .logo img {
+                height: 40px;
+            }
+            .logo h2 {
+                font-size: 20px;
+            }
+            .main h1.main-title {
+                font-size: 24px;
+            }
+            .main h1.main-subtitle {
+                font-size: 18px;
+            }
+            .bgimg {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            .bgimg img {
+                width: 100%;
+                height: auto;
+            }
+            .bgimg h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="logo.png" alt="Logo" width="100" height="100">
+                <h2>Red Hat</h2>
+            </div>
+        </div>
+        <div class="main">
+            <h1 class="main-title">Zero Trust Security</h1>
+            <h1 class="main-subtitle">for government agencies</h1>
+        </div>
+        <div class="bgimg">
+            
+            <img src="/bg.png" alt="" srcset="" width="100%" height="100%" style="object-fit: cover; height: 100%;">
+        </div>
+    </div>
+</body>
+
+</html>
