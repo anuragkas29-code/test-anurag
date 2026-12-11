@@ -3,47 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+    <title>Thank You</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #000;
+            color: #fff;
             font-family: Arial, sans-serif;
             text-align: center;
-            background-color: #000000;
-            margin: 100px;
-            padding: 0;
+        }
+
+        main {
+            width: min(680px, 100%);
+            padding: clamp(28px, 6vw, 56px);
+            background: #161616;
+            border-radius: 10px;
         }
 
         h1 {
-            background-color: #ff2e2e;
-            color: white;
-            padding: 20px;
-            margin: 0;
+            margin-top: 0;
+            color: #ff3333;
+            font-size: clamp(2rem, 6vw, 3.2rem);
         }
 
         p {
-            font-size: 18px;
-            margin-top: 20px;
-            color: #ffffff;
+            font-size: clamp(1rem, 3vw, 1.15rem);
+            line-height: 1.6;
         }
 
-        .submit {
+        a {
             display: inline-block;
-            margin-top: 30px;
-            padding: 10px 20px;
-            background-color: #ff2121;
-            color: white;
+            margin-top: 18px;
+            padding: 11px 22px;
+            background: #e22323;
+            color: #fff;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 4px;
+            font-weight: 700;
         }
 
-        .submit:hover {
-            background-color: #921800;
+        a:hover {
+            background: #bf1b1b;
+        }
+
+        a:focus-visible {
+            outline: 3px solid rgba(255, 255, 255, .7);
+            outline-offset: 3px;
         }
     </style>
-    <h1>Thank you for for downloading ebook!</h1>
-    <p>Your request has been received and will be processed shortly.</p>
-    <a href="index.html" class="submit">Go Back to Home</a>
+</head>
+<body>
+    <main>
+        <h1>Thank you for downloading!</h1>
+        <p>Your request has been received and will be processed shortly.</p>
+        <a href="index.html">Go Back to Home</a>
+    </main>
 </body>
 </html>

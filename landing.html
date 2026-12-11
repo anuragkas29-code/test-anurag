@@ -1,205 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-
+    <title>Download E-Book</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: 0;
-            background-color: #fdfdfd;
-            margin: 0;
-            padding: 0;
-        }
-
-        .logo {
-            margin-bottom: 20px;
-            display: flex;
-            background: #000;
-        }
-
-        .logo img {
-            margin-right: 10px;
-            height: 50px;
-            max-width: 64px;
-            margin-top: 10px;
-            margin-left: 10px;
-        }
-
-        .logo h2 {
-            margin: 0;
-            font-weight: bold;
-            text-align: left;
-            align-items: center;
-            color: #ffffff;
-            margin-top: 10px;
-            font-size: 3dvh;
-        }
-
-        .banner {
-            position: relative;
-            text-align: center;
-            color: white;
-            background-color: #000;
-            max-width: 100%;
-        }
-
-        .container {
-            margin-top: 50px;
-            display: flex;
-        }
-
-        .forms {
-            margin: 20px;
-            padding: 20px;
-            background-color: #d2caca;
-            max-width: 400px;
-            align-items: right;
-        }
-
-        .forms label {
-            display: block;
-            margin-bottom: 5px;
-            border-radius: 2px;
-            width: fit-content;
-        }
-
-        .forms .button {
-            margin-top: 10px;
-            background-color: rgb(213, 38, 38);
-        }
-
-        .forms input[type="text"],
-        .forms input[type="email"],
-        .forms input[type="tel"],
-        .forms textarea {
-            width: 100%;
-            padding: 8px;
+        * {
             box-sizing: border-box;
         }
 
-        .submit {
-            background-color: #ff3838;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
+        body {
+            margin: 0;
+            background: #f5f5f5;
+            color: #1f1f1f;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px clamp(20px, 5vw, 72px);
+            background: #000;
+            color: #fff;
+        }
+
+        .header img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: clamp(1.35rem, 3vw, 2rem);
+        }
+
+        .banner {
+            min-height: clamp(220px, 38vw, 430px);
+            background: #000 url("bg.png") center / cover no-repeat;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: 48px auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
+            gap: clamp(28px, 6vw, 72px);
+            align-items: start;
+        }
+
+        .content h1 {
+            margin-top: 0;
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            line-height: 1.1;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            line-height: 1.65;
+        }
+
+        .form-card {
+            padding: clamp(24px, 4vw, 36px);
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .12);
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            font: inherit;
+        }
+
+        .field textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .consent {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 22px;
+        }
+
+        .consent input {
+            margin-top: 3px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px 20px;
+            border: 0;
+            border-radius: 4px;
+            background: #e22323;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        @media screen and (max-width: 768px) {
-            .content {
-                width: 100%;
-                padding: 20px;
-            }
+        button:hover {
+            background: #bf1b1b;
+        }
 
-            .forms {
-                width: 100%;
-                padding: 20px;
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid rgba(226, 35, 35, .35);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 760px) {
+            .banner {
+                min-height: 220px;
             }
 
             .container {
-                flex-direction: column;
-                align-items: center;
+                width: min(100% - 30px, 600px);
+                margin: 32px auto;
+                grid-template-columns: 1fr;
             }
 
-            .forms {
-                margin: 0;
-                max-width: 100%;
+            .content {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header {
+                padding: 12px 16px;
             }
 
-            .banner {
-                max-width: 100%;
+            .header img {
+                width: 44px;
+                height: 44px;
             }
 
-            .bgimg img {
-                max-width: 100%;
-                height: auto;
+            .form-card {
+                padding: 22px 18px;
             }
-
-            .logo {
-                justify-content: center;
-            }
-
-            .logo h2 {
-                font-size: 2dvh;
-            }
-
         }
     </style>
-    <div class="header">
-        <div class="logo">
-            <img src="logo.png" alt="Logo" width="100" height="100">
-            <h2>Red Hat</h2>
-        </div>
-    </div>
-    <div class="banner">
-        <div class="bgimg">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWydSTHvf_wAU8OKHadi8CrE_D0iAZ7NhlNZF6Csro4g&s=10"
-                alt="Background Image">
-        </div>
-    </div>
+</head>
+<body>
+    <header class="header">
+        <img src="logo.png" alt="Red Hat logo">
+        <h2>Red Hat</h2>
+    </header>
 
-    <div class="container">
-        <div class="content">
-            <h1>i will write the content here 'this will be in the left and form will be in the right '</h1>
-        </div>
-        <div class="forms">
+    <div class="banner" aria-hidden="true"></div>
+
+    <main class="container">
+        <section class="content">
+            <h1>Download the e-book</h1>
+            <p>Complete the form to receive the resource and learn more about zero trust security for government agencies.</p>
+        </section>
+
+        <section class="form-card">
+            <h2>Request your copy</h2>
             <form action="submit_form.php" method="post">
+                <div class="field">
+                    <label for="first-name">First name</label>
+                    <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+                </div>
 
-                <label for="first-name">First name :</label>
-                <input type="text" id="first-name" name="first-name" required><br><br>
+                <div class="field">
+                    <label for="last-name">Last name</label>
+                    <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+                </div>
 
+                <div class="field">
+                    <label for="email">Business email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
 
-                <label for="last-name">Last name :</label>
-                <input type="text" id="last-name" name="last-name" required><br><br>
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+                </div>
 
-                <label for="email">Business email:</label>
-                <input type="email" id="email" name="email" required><br><br>
+                <div class="field">
+                    <label for="job-title">Job title</label>
+                    <input type="text" id="job-title" name="job_title" autocomplete="organization-title" required>
+                </div>
 
-                <label for="phone"> phone:</label>
-                <input type="tel" id="phone" name="phone" required><br><br>
+                <div class="field">
+                    <label for="company-size">Company size</label>
+                    <textarea id="company-size" name="company_size" required></textarea>
+                </div>
 
-                <label for="job-title">Job title :</label>
-                <input type="text" id="job-title" name="job-title" required><br><br>
+                <div class="field">
+                    <label for="industry">Industry</label>
+                    <input type="text" id="industry" name="industry" autocomplete="organization" required>
+                </div>
 
-                <label for="Company size">Company size:</label><br>
-                <textarea id="Company size" name="message" rows="4" cols="50" required></textarea><br><br>
+                <div class="consent">
+                    <input type="checkbox" id="agree" name="agree" value="1" required>
+                    <label for="agree">I agree to be contacted about this resource and related products or services.</label>
+                </div>
 
-                <label for="industry">Industry :</label>
-                <input type="text" id="industry" name="industry" required><br><br>
-
-                <input type="checkbox" id="agree" name="agree" required>
-                <label for="agree">I agree to be contacted about this resource and
-                    related products or services.</label><br><br>
-
-                <button
-                    style="background-color: #ff2121; color: white; border: none; padding: 10px 20px; align-items: center; cursor: pointer;"
-                    type="submit">Download E-Book</button>
+                <button type="submit">Download E-Book</button>
             </form>
-        </div>
-    </div>
-    <script>
-        // JavaScript to handle form submission
-        document.querySelector('form').addEventListener('submit', function (event) {
-            event.preventDefault(); // Prevent the default form submission
-
-            // You can add your form submission logic here, e.g., sending data via AJAX
-            alert('Form submitted successfully!');
-        });
-        const download = document.querySelector('button[type="submit"]');
-        download.addEventListener('click', function () {
-            alert('E-Book download initiated!');
-            window.location.href = 'thankyou.html';
-        });
-    </script>
-
+        </section>
+    </main>
 </body>
-
 </html>

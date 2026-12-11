@@ -1,121 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-
+    <title>Zero Trust Security</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
         body {
-            font-family: Arial, sans-serif;
-            text-align: 0;
-            background-color: #000000;
-            margin: 0;
-            padding: 0;
+            min-height: 100%;
         }
 
-        .logo {
-            margin-bottom: 20px;
+        body {
+            margin: 0;
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .page {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
             display: flex;
+            flex-direction: column;
         }
 
-        .logo img {
-            margin-right: 10px;
-            height: 50px;
-            max-width: 64px;
-            margin-top: 10px;
-            margin-left: 10px;
+        .page::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 0, 0, .92), rgba(0, 0, 0, .35));
+            z-index: 0;
         }
 
-        .logo h2 {
-            margin: 0;
-            font-weight: bold;
-            text-align: left;
-            align-items: center;
-            color: #ffffff;
-            margin-top: 10px;
-            font-size: 3dvh;
-        }
-
-        .main h1.main-title {
-
-            color: rgb(255, 0, 0);
-            padding: 20px;
-            margin: 0;
-        }
-
-        .main h1.main-subtitle {
-            font-family: Arial, sans-serif;
-            color: #ffffff;
-            margin: 0px 14px;
-            font-size: 34px;
-            font-weight: 8px;
-        }
-
-        .bgimg {
-            position:absolute;
+        .background {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            color: white;
-        }
-        @media screen and (max-width: 600px) {
-            body {
-                margin: 20px;
-            }
-
-            .box {
-                max-width: 100%;
-            }
-            .container {
-                margin-top: 20px;
-            }
-            .logo img {
-                height: 40px;
-            }
-            .logo h2 {
-                font-size: 20px;
-            }
-            .main h1.main-title {
-                font-size: 24px;
-            }
-            .main h1.main-subtitle {
-                font-size: 18px;
-            }
-            .bgimg {
-                position: relative;
-                width: 100%;
-                height: auto;
-            }
-            .bgimg img {
-                width: 100%;
-                height: auto;
-            }
-            .bgimg h1 {
-                font-size: 24px;
-            }
+            object-fit: cover;
         }
 
+        .header,
+        .hero {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px clamp(20px, 5vw, 72px);
+        }
+
+        .header img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: clamp(1.35rem, 3vw, 2rem);
+        }
+
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px clamp(20px, 5vw, 72px) 80px;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            margin: 0;
+        }
+
+        .main-title {
+            color: #ff3333;
+            font-size: clamp(2.2rem, 7vw, 5.5rem);
+            line-height: 1;
+        }
+
+        .main-subtitle {
+            margin-top: 12px !important;
+            font-size: clamp(1.5rem, 4vw, 3.2rem);
+            line-height: 1.15;
+        }
+
+        @media (max-width: 600px) {
+            .page::after {
+                background: rgba(0, 0, 0, .68);
+            }
+
+            .header {
+                padding-top: 14px;
+            }
+
+            .header img {
+                width: 44px;
+                height: 44px;
+            }
+
+            .hero {
+                justify-content: flex-end;
+                padding-bottom: 48px;
+            }
+        }
     </style>
-    <div class="container">
-        <div class="header">
-            <div class="logo">
-                <img src="logo.png" alt="Logo" width="100" height="100">
-                <h2>Red Hat</h2>
-            </div>
-        </div>
-        <div class="main">
+</head>
+<body>
+    <main class="page">
+        <img class="background" src="bg.png" alt="">
+        <header class="header">
+            <img src="logo.png" alt="Red Hat logo">
+            <h2>Red Hat</h2>
+        </header>
+        <section class="hero">
             <h1 class="main-title">Zero Trust Security</h1>
             <h1 class="main-subtitle">for government agencies</h1>
-        </div>
-        <div class="bgimg">
-            
-            <img src="/bg.png" alt="" srcset="" width="100%" height="100%" style="object-fit: cover; height: 100%;">
-        </div>
-    </div>
+        </section>
+    </main>
 </body>
-
 </html>
